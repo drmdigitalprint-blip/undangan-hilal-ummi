@@ -60,6 +60,21 @@
         }
 
         /* ========================================== */
+        /* SCROLL PROGRESS BAR                        */
+        /* ========================================== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, #B58D78, #D8B4A0, #E8CFC0);
+            box-shadow: 0 0 10px rgba(216, 180, 160, 0.55);
+            transition: width 0.1s ease-out;
+        }
+
+        /* ========================================== */
         /* COVER OVERLAY (BUKA UNDANGAN)              */
         /* ========================================== */
         #cover-overlay {
@@ -230,7 +245,6 @@
             filter: blur(0);
         }
 
-        /* Smooth Staggered Fade-Up untuk elemen di dalam section .reveal */
         .reveal > * {
             opacity: 0;
             transform: translateY(20px);
@@ -265,6 +279,9 @@
     </style>
 </head>
 <body class="lock-scroll antialiased selection:bg-rosegold/30 selection:text-white">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- ========================================== -->
     <!-- FOTO PEMBUKA / BACKGROUND SLIDESHOW        -->
@@ -305,16 +322,13 @@
     <!-- 1. COVER FULL-PHOTO MINIMALIS & SIMPLE     -->
     <!-- ========================================== -->
     <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center px-6">
-        <!-- GANTI FOTO COVER -->
         <img src="https://i.ibb.co.com/PsVQvThz/IMG-6285-2-2.jpg"
              alt="Cover Hilal &amp; Ummi"
              class="absolute inset-0 w-full h-full object-cover object-center"
              onerror="this.src='https://placehold.co/1080x1920/1D1219/D8B4A0?text=Hilal+%26+Ummi'">
         <div class="absolute inset-0 bg-gradient-to-b from-plum-deep/50 via-plum-velvet/55 to-plum-deep/90"></div>
 
-        <!-- Konten Cover Simple Tanpa Wax Seal & Tanpa Card Berlapis -->
         <div class="relative z-10 text-center max-w-sm w-full py-10 px-4">
-            <!-- Logo Kaligrafi (Upload file NIKAH.webp sejajar dengan index.html di GitHub) -->
             <div class="flex justify-center mb-5">
                 <img src="NIKAH.webp"
                      alt="Logo Hilal &amp; Ummi"
@@ -332,12 +346,10 @@
 
             <div class="rosegold-line w-24 mx-auto mb-6"></div>
 
-            <!-- Nama Tamu Dinamis dari URL (?to=Nama+Tamu) -->
             <p class="text-[11px] text-white/75 tracking-wider mb-1">Kepada Yth.</p>
             <p id="guest-name" class="font-serif text-2xl sm:text-3xl text-white font-semibold mb-1">Tamu Undangan</p>
             <p class="text-[11px] text-white/60 italic mb-8">Di Tempat</p>
 
-            <!-- Tombol Buka Undangan dengan Shimmer -->
             <button type="button" onclick="openInvitation()" class="btn-shimmer w-full py-3.5 px-6 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep font-semibold text-xs uppercase tracking-[0.25em] shadow-lg transition-all duration-300 flex items-center justify-center gap-2.5 cursor-pointer">
                 <i class="fa-regular fa-envelope-open text-sm"></i>
                 <span>Buka Undangan</span>
@@ -354,7 +366,6 @@
         <!-- 2. HERO SECTION & INDIKATOR SLIDE          -->
         <!-- ========================================== -->
         <section class="min-h-[90vh] flex flex-col justify-end pb-14 pt-20 text-center reveal">
-            <!-- Logo Kaligrafi Pembuka -->
             <div class="flex justify-center mb-5">
                 <img src="NIKAH.webp"
                      alt="Logo Hilal &amp; Ummi"
@@ -370,9 +381,20 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- 3. PROFIL MEMPELAI (FULL PORTRAIT)         -->
+        <!-- 3. KUTIPAN AYAT & PROFIL MEMPELAI          -->
         <!-- ========================================== -->
         <section id="mempelai" class="py-12 space-y-8 reveal">
+            <!-- Kutipan QS. Az-Zariyat: 49 -->
+            <div class="glass-card rounded-3xl p-6 text-center space-y-3">
+                <p class="font-serif text-xl sm:text-2xl text-rosegold-light leading-loose" dir="rtl" lang="ar">
+                    وَمِن كُلِّ شَيْءٍ خَلَقْنَا زَوْجَيْنِ لَعَلَّكُمْ تَذَكَّرُونَ
+                </p>
+                <p class="text-xs text-white/80 font-light italic leading-relaxed">
+                    &ldquo;Dan segala sesuatu Kami ciptakan berpasang-pasangan supaya kamu mengingat kebesaran Allah.&rdquo;
+                </p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-rosegold font-medium">QS. Az-Zariyat: 49</p>
+            </div>
+
             <div class="glass-card rounded-3xl p-6 text-center">
                 <p class="font-serif italic text-rosegold-light text-base mb-2">Assalamu'alaikum Wr. Wb.</p>
                 <p class="text-xs text-white/80 font-light leading-relaxed">
@@ -382,7 +404,6 @@
 
             <!-- Mempelai Wanita -->
             <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO MEMPELAI WANITA -->
                 <img src="https://i.ibb.co.com/JWBHR809/IMG-5986.jpg"
                      alt="Ummi Dwi Rohmawati"
                      class="w-full h-full object-cover object-center"
@@ -402,7 +423,6 @@
 
             <!-- Mempelai Pria -->
             <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO MEMPELAI PRIA -->
                 <img src="https://i.ibb.co.com/Y7LXF08k/IMG-6132-2.jpg"
                      alt="Muhammad Hilaludin"
                      class="w-full h-full object-cover object-center"
@@ -466,14 +486,21 @@
                     <p class="text-xs text-white/80 font-light">Guyangan 03/07 Bangsri Jepara</p>
                 </div>
 
-                <!-- Tombol Google Maps -->
-                <div class="pt-6">
+                <!-- Tombol Google Maps & Google Calendar -->
+                <div class="pt-6 flex flex-col gap-3 items-center">
                     <a href="https://maps.app.goo.gl/Jb7AAYg3BXXeVvv46"
                        target="_blank"
                        rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep text-xs font-semibold uppercase tracking-[0.2em] shadow-lg transition-all duration-300 cursor-pointer">
+                       class="w-full max-w-[260px] inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep text-xs font-semibold uppercase tracking-[0.2em] shadow-lg transition-all duration-300 cursor-pointer">
                         <i class="fa-solid fa-location-dot text-sm"></i>
                         <span>Buka Google Maps</span>
+                    </a>
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan+Hilal+%26+Ummi&amp;dates=20270317T030000Z/20270317T070000Z&amp;details=Akad+Nikah+pukul+10.00+WIB+%26+Resepsi.+Lokasi:+https://maps.app.goo.gl/Jb7AAYg3BXXeVvv46&amp;location=Guyangan,+03/07+Bangsri,+Jepara"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full max-w-[260px] inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-plum-deep/75 border border-rosegold/45 text-rosegold hover:bg-rosegold hover:text-plum-deep text-xs font-semibold uppercase tracking-[0.18em] transition-all duration-300 cursor-pointer">
+                        <i class="fa-regular fa-calendar-plus text-sm"></i>
+                        <span>Simpan ke Kalender</span>
                     </a>
                 </div>
             </div>
@@ -490,7 +517,6 @@
 
             <div class="glass-card rounded-3xl p-3">
                 <div id="gallery-frame" class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-plum-deep">
-                    <!-- GANTI FOTO GALERI DI BAWAH INI -->
                     <img src="https://i.ibb.co.com/PsVQvThz/IMG-6285-2-2.jpg"
                          alt="Galeri 1"
                          class="gallery-slide active cursor-pointer"
@@ -522,7 +548,6 @@
                          onclick="openLightbox(5)"
                          onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+6'">
 
-                    <!-- Tombol Sebelumnya & Berikutnya -->
                     <button type="button" onclick="changeGallerySlide(-1)" aria-label="Foto sebelumnya"
                             class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-plum-deep/65 border border-rosegold/40 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
                         <i class="fa-solid fa-chevron-left text-xs"></i>
@@ -532,7 +557,6 @@
                         <i class="fa-solid fa-chevron-right text-xs"></i>
                     </button>
 
-                    <!-- Indikator Titik Galeri -->
                     <div id="gallery-dots" class="absolute bottom-4 inset-x-0 flex items-center justify-center gap-1.5 z-10"></div>
                 </div>
                 <p class="text-[10px] text-white/55 text-center mt-3 tracking-wider">Geser atau ketuk foto untuk memperbesar</p>
@@ -601,15 +625,12 @@
         <!-- ========================================== -->
         <footer class="pt-6 pb-20 reveal">
             <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO PENUTUP -->
                 <img src="https://i.ibb.co.com/99NJCtW3/IMG-6462-2.jpg"
                      alt="Penutup Hilal &amp; Ummi"
                      class="w-full h-full object-cover object-center"
                      onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Hilal+%26+Ummi'">
-                <!-- Gradasi Gelap Dark Plum Halus -->
                 <div class="absolute inset-0 bg-gradient-to-t from-plum-deep via-plum-deep/55 to-plum-deep/20"></div>
 
-                <!-- Teks Ucapan Terima Kasih -->
                 <div class="absolute inset-x-0 bottom-0 p-7 text-center">
                     <p class="text-xs text-white/90 font-light leading-relaxed mb-5 drop-shadow">
                         Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
@@ -621,7 +642,6 @@
                 </div>
             </div>
 
-            <!-- Credit Pembuat Undangan -->
             <div class="mt-8 pb-6 flex flex-col items-center justify-center gap-2 text-center">
                 <p class="text-[9px] uppercase tracking-[0.25em] text-white/40">Created by</p>
                 <img src="LOGO DRM PRNT.png"
@@ -632,9 +652,7 @@
         </footer>
     </main>
 
-    <!-- ========================================== -->
-    <!-- LIGHTBOX MODAL GALERI                      -->
-    <!-- ========================================== -->
+    <!-- LIGHTBOX MODAL GALERI -->
     <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/95 backdrop-blur-md p-4">
         <button type="button" onclick="closeLightbox()" aria-label="Tutup" class="absolute top-5 right-5 w-11 h-11 rounded-full border border-rosegold/50 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center transition-colors cursor-pointer">
             <i class="fa-solid fa-xmark text-lg"></i>
@@ -642,17 +660,13 @@
         <img id="lightbox-img" src="" alt="Preview Foto" class="max-w-full max-h-[85vh] rounded-2xl border border-rosegold/40 shadow-2xl object-contain" onclick="event.stopPropagation()">
     </div>
 
-    <!-- ========================================== -->
-    <!-- TOMBOL MUSIK MELAYANG                      -->
-    <!-- ========================================== -->
+    <!-- TOMBOL MUSIK MELAYANG -->
     <button type="button" id="music-btn" onclick="toggleMusic()" aria-label="Putar/Jeda Musik"
             class="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-plum-velvet/90 border border-rosegold/60 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center shadow-2xl backdrop-blur-md transition-all duration-300 cursor-pointer">
         <i id="music-icon" class="fa-solid fa-play text-sm ml-0.5"></i>
     </button>
 
-    <!-- ========================================== -->
-    <!-- QUICK FLOATING BOTTOM NAV                  -->
-    <!-- ========================================== -->
+    <!-- QUICK FLOATING BOTTOM NAV -->
     <nav id="bottom-nav" aria-label="Navigasi Cepat"
          class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1 px-2.5 py-2 rounded-full bg-plum-velvet/85 border border-rosegold/30 backdrop-blur-md shadow-2xl opacity-0 pointer-events-none transition-all duration-500">
         <a href="#mempelai" class="flex flex-col items-center justify-center px-3 py-1 rounded-full text-white/75 hover:text-rosegold hover:bg-white/5 transition-colors">
@@ -678,7 +692,7 @@
         Tersalin
     </div>
 
-    <!-- Pemutar Audio Lokal HTML5 (Otomatis saat dibuka + Toggle Manual) -->
+    <!-- Pemutar Audio Lokal HTML5 -->
     <audio id="bg-music" loop preload="auto">
         <source src="musik.mp3" type="audio/mpeg">
     </audio>
@@ -709,7 +723,7 @@
                 playMusicAuto();
             };
 
-            // 3. Musik Latar HTML5 Audio (Otomatis saat dibuka + Toggle Manual)
+            // 3. Musik Latar HTML5 Audio
             const bgMusic = document.getElementById('bg-music');
             let isMusicPlaying = false;
 
@@ -865,7 +879,6 @@
                 });
             }
 
-            // Dukungan Swipe Sentuh pada Galeri
             const galleryFrame = document.getElementById('gallery-frame');
             if (galleryFrame) {
                 let touchStartX = 0;
@@ -885,7 +898,6 @@
                 }, { passive: true });
             }
 
-            // Lightbox
             window.openLightbox = function (idx) {
                 const lightbox = document.getElementById('lightbox');
                 const img = document.getElementById('lightbox-img');
@@ -902,7 +914,7 @@
                 lightbox.classList.remove('flex');
             };
 
-            // 7. Salin Nomor Rekening (Clipboard API + fallback textarea)
+            // 7. Salin Nomor Rekening
             let toastTimer = null;
             function showToast(msg) {
                 const toast = document.getElementById('toast');
@@ -926,7 +938,7 @@
                     temp.select();
                     document.execCommand('copy');
                     document.body.removeChild(temp);
-                    showToast('Nomor rekening tersalin!');
+                    showToast('Nomor tersalin!');
                 } catch (err) {
                     showToast('Gagal menyalin otomatis');
                 }
@@ -935,7 +947,7 @@
             window.copyText = function (text) {
                 if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
                     navigator.clipboard.writeText(text).then(function () {
-                        showToast('Nomor rekening tersalin!');
+                        showToast('Nomor tersalin!');
                     }).catch(function () {
                         fallbackCopy(text);
                     });
@@ -944,20 +956,9 @@
                 }
             };
 
-            // 8. RSVP & Ucapan (localStorage dengan try/catch)
-            const STORAGE_KEY = 'hilal_ummi_editorial_wishes_v1';
-            const defaultWishes = [
-                {
-                    name: 'Keluarga Besar Mlonggo',
-                    status: 'Hadir',
-                    message: 'Selamat menempuh hidup baru Hilal & Ummi. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.'
-                },
-                {
-                    name: 'Sahabat Bangsri',
-                    status: 'Hadir',
-                    message: 'Barakallahu lakuma wa baraka alaikuma. Semoga lancar sampai hari bahagia!'
-                }
-            ];
+            // 8. RSVP & Ucapan (localStorage)
+            const STORAGE_KEY = 'hilal_ummi_editorial_wishes_v2';
+            const defaultWishes = [];
 
             function getWishes() {
                 try {
@@ -980,6 +981,10 @@
                 const list = document.getElementById('wishes-list');
                 if (!list) return;
                 const wishes = getWishes();
+                if (wishes.length === 0) {
+                    list.innerHTML = '<p class="text-xs text-white/50 text-center italic py-3">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</p>';
+                    return;
+                }
                 list.innerHTML = wishes.map(function (w) {
                     return (
                         '<div class="rounded-2xl p-4 bg-plum-deep/60 border border-rosegold/20 text-left">' +
@@ -1039,6 +1044,17 @@
                 revealEls.forEach(function (el) {
                     el.classList.add('visible');
                 });
+            }
+
+            // 10. Progress Bar Baca Halus di Paling Atas Layar
+            const scrollProgress = document.getElementById('scroll-progress');
+            if (scrollProgress) {
+                window.addEventListener('scroll', function () {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+                    scrollProgress.style.width = pct + '%';
+                }, { passive: true });
             }
         })();
     </script>
