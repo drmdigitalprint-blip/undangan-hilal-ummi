@@ -46,13 +46,17 @@
         body {
             background-color: #1D1219;
             color: #F7EFEA;
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             overflow-x: hidden;
         }
 
         body.lock-scroll {
             overflow: hidden;
             height: 100vh;
+        }
+
+        .font-script {
+            font-family: 'Italiana', 'Cormorant Garamond', serif !important;
         }
 
         /* ========================================== */
@@ -131,8 +135,8 @@
             animation: dustDrift 16s ease-in-out infinite alternate;
         }
         @keyframes dustDrift {
-            0% { transform: translateY(0px) opacity(0.7); }
-            100% { transform: translateY(-14px) opacity(1); }
+            0% { transform: translateY(0px); opacity: 0.7; }
+            100% { transform: translateY(-14px); opacity: 1; }
         }
 
         /* ========================================== */
@@ -166,11 +170,6 @@
             opacity: 0.72;
             transform: scale(1);
             filter: blur(0);
-        }
-
-        .bg-slide-img.active {
-            opacity: 0.72;
-            transform: scale(1.06);
         }
 
         /* Overlay Gradasi Dark Plum Velvet */
@@ -267,6 +266,22 @@
 </head>
 <body class="lock-scroll antialiased selection:bg-rosegold/30 selection:text-white">
 
+    <!-- ========================================== -->
+    <!-- FOTO PEMBUKA / BACKGROUND SLIDESHOW        -->
+    <!-- (Hanya foto berdua/bersama)                -->
+    <!-- ========================================== -->
+    <div class="bg-slideshow">
+        <img src="https://i.ibb.co.com/PsVQvThz/IMG-6285-2-2.jpg"
+             alt="Foto Pembuka 1"
+             class="bg-slide-img active"
+             onerror="this.src='https://placehold.co/1080x1920/1D1219/D8B4A0?text=Hilal+%26+Ummi'">
+        <img src="https://i.ibb.co.com/99NJCtW3/IMG-6462-2.jpg"
+             alt="Foto Pembuka 2"
+             class="bg-slide-img"
+             onerror="this.src='https://placehold.co/1080x1920/1D1219/D8B4A0?text=Hilal+%26+Ummi'">
+    </div>
+    <div class="bg-plum-overlay"></div>
+
     <!-- Efek Debu Rosegold Halus -->
     <div class="gold-dust"></div>
 
@@ -323,6 +338,13 @@
         <!-- 2. HERO SECTION & INDIKATOR SLIDE          -->
         <!-- ========================================== -->
         <section class="min-h-[90vh] flex flex-col justify-end pb-14 pt-20 text-center reveal">
+            <!-- Logo Kaligrafi Pembuka -->
+            <div class="flex justify-center mb-5">
+                <img src="NIKAH.webp"
+                     alt="Logo Hilal &amp; Ummi"
+                     class="w-20 h-20 sm:w-24 sm:h-24 object-contain brightness-0 invert drop-shadow-md opacity-95"
+                     onerror="this.style.display='none'">
+            </div>
             <p class="text-[11px] uppercase tracking-[0.42em] text-rosegold mb-3">The Wedding of</p>
             <h2 class="font-script text-6xl text-white drop-shadow-md leading-tight mb-2">
                 Hilal <span class="text-rosegold">&amp;</span> Ummi
