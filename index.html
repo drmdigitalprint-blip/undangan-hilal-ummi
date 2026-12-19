@@ -266,6 +266,9 @@
 </head>
 <body class="lock-scroll antialiased selection:bg-rosegold/30 selection:text-white">
 
+    <!-- Progress Bar Baca Halus di Paling Atas Layar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-rosegold-dark via-rosegold to-rosegold-light z-[60] transition-all duration-100 pointer-events-none"></div>
+
     <!-- ========================================== -->
     <!-- FOTO PEMBUKA / BACKGROUND SLIDESHOW        -->
     <!-- (Hanya foto berdua/bersama)                -->
@@ -367,284 +370,24 @@
             </h2>
             <p class="font-serif italic text-lg tracking-widest text-rosegold-light mb-8">Rabu, 17 Maret 2027</p>
             <div id="bg-dots" class="flex items-center justify-center gap-2"></div>
+
+            <!-- Scroll Hint (Panah Kecil Naik-Turun) -->
+            <a href="#mempelai" aria-label="Gulir ke bawah" class="mt-8 inline-flex flex-col items-center gap-1 text-rosegold/75 hover:text-rosegold transition-colors animate-bounce">
+                <span class="text-[9px] uppercase tracking-[0.3em]">Scroll</span>
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+            </a>
         </section>
 
         <!-- ========================================== -->
         <!-- 3. PROFIL MEMPELAI (FULL PORTRAIT)         -->
         <!-- ========================================== -->
-        <section id="mempelai" class="py-12 space-y-8 reveal">
-            <div class="glass-card rounded-3xl p-6 text-center">
-                <p class="font-serif italic text-rosegold-light text-base mb-2">Assalamu'alaikum Wr. Wb.</p>
-                <p class="text-xs text-white/80 font-light leading-relaxed">
-                    Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:
-                </p>
-            </div>
-
-            <!-- Mempelai Wanita -->
-            <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO MEMPELAI WANITA -->
-                <img src="https://i.ibb.co.com/JWBHR809/IMG-5986.jpg"
-                     alt="Ummi Dwi Rohmawati"
-                     class="w-full h-full object-cover object-center"
-                     onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Ummi'">
-                <div class="absolute inset-0 bg-gradient-to-t from-plum-deep via-plum-deep/40 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 p-6 text-center">
-                    <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-1">Mempelai Wanita</p>
-                    <h3 class="font-serif text-3xl text-white font-semibold mb-1">Ummi Dwi Rohmawati</h3>
-                    <p class="text-xs text-rosegold-light mb-3">(Ummi)</p>
-                    <div class="rosegold-line w-16 mx-auto mb-3"></div>
-                    <p class="text-xs text-white/85 font-light leading-relaxed">
-                        Putri dari Bapak Kasnan &amp; Ibu Imaroh<br>
-                        Guyangan, 03/07 Bangsri Jepara
-                    </p>
-                </div>
-            </div>
-
-            <!-- Mempelai Pria -->
-            <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO MEMPELAI PRIA -->
-                <img src="https://i.ibb.co.com/Y7LXF08k/IMG-6132-2.jpg"
-                     alt="Muhammad Hilaludin"
-                     class="w-full h-full object-cover object-center"
-                     onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Hilal'">
-                <div class="absolute inset-0 bg-gradient-to-t from-plum-deep via-plum-deep/40 to-transparent"></div>
-                <div class="absolute inset-x-0 bottom-0 p-6 text-center">
-                    <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-1">Mempelai Pria</p>
-                    <h3 class="font-serif text-3xl text-white font-semibold mb-1">Muhammad Hilaludin</h3>
-                    <p class="text-xs text-rosegold-light mb-3">(Hilal)</p>
-                    <div class="rosegold-line w-16 mx-auto mb-3"></div>
-                    <p class="text-xs text-white/85 font-light leading-relaxed">
-                        Putra dari Bapak Ahmad Darminto &amp; Ibu Shobirotun<br>
-                        Karanggondang, 03/04 Mlonggo Jepara
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 4. JADWAL ACARA & COUNTDOWN                -->
-        <!-- ========================================== -->
-        <section id="acara" class="py-10 space-y-6 reveal">
-            <div class="glass-card rounded-3xl p-6 text-center">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-4">Menuju Hari Bahagia</p>
-                <div class="grid grid-cols-4 gap-2 mb-6">
-                    <div class="rounded-2xl bg-plum-deep/60 border border-rosegold/20 py-3">
-                        <div id="cd-days" class="font-serif text-2xl text-white font-semibold">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-rosegold-light">Hari</div>
-                    </div>
-                    <div class="rounded-2xl bg-plum-deep/60 border border-rosegold/20 py-3">
-                        <div id="cd-hours" class="font-serif text-2xl text-white font-semibold">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-rosegold-light">Jam</div>
-                    </div>
-                    <div class="rounded-2xl bg-plum-deep/60 border border-rosegold/20 py-3">
-                        <div id="cd-minutes" class="font-serif text-2xl text-white font-semibold">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-rosegold-light">Menit</div>
-                    </div>
-                    <div class="rounded-2xl bg-plum-deep/60 border border-rosegold/20 py-3">
-                        <div id="cd-seconds" class="font-serif text-2xl text-white font-semibold">00</div>
-                        <div class="text-[9px] uppercase tracking-wider text-rosegold-light">Detik</div>
-                    </div>
-                </div>
-
-                <div class="rosegold-line w-24 mx-auto my-6"></div>
-
-                <!-- Akad Nikah -->
-                <div class="mb-7">
-                    <h3 class="font-script text-4xl text-rosegold mb-2">Akad Nikah</h3>
-                    <p class="text-sm font-semibold text-white mb-1">Rabu, 17 Maret 2027</p>
-                    <p class="text-xs text-rosegold-light mb-2">Pukul 10.00 WIB</p>
-                    <p class="text-xs text-white/80 font-light">Guyangan 03/07 Bangsri Jepara</p>
-                </div>
-
-                <div class="rosegold-line w-16 mx-auto my-6"></div>
-
-                <!-- Resepsi -->
-                <div>
-                    <h3 class="font-script text-4xl text-rosegold mb-2">Resepsi</h3>
-                    <p class="text-sm font-semibold text-white mb-1">Rabu, 17 Maret 2027</p>
-                    <p class="text-xs text-rosegold-light mb-2">Waktu: Bebas / 11.00 - Selesai</p>
-                    <p class="text-xs text-white/80 font-light">Guyangan 03/07 Bangsri Jepara</p>
-                </div>
-
-                <!-- Tombol Google Maps -->
-                <div class="pt-6">
-                    <a href="https://maps.app.goo.gl/Jb7AAYg3BXXeVvv46"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep text-xs font-semibold uppercase tracking-[0.2em] shadow-lg transition-all duration-300 cursor-pointer">
-                        <i class="fa-solid fa-location-dot text-sm"></i>
-                        <span>Buka Google Maps</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 5. GALERI FOTO SLIDER & LIGHTBOX           -->
-        <!-- ========================================== -->
-        <section id="galeri" class="py-10 reveal">
-            <div class="text-center mb-5">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-1">Momen Bahagia</p>
-                <h3 class="font-script text-4xl text-white">Galeri Foto</h3>
-            </div>
-
-            <div class="glass-card rounded-3xl p-3">
-                <div id="gallery-frame" class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-plum-deep">
-                    <!-- GANTI FOTO GALERI DI BAWAH INI -->
-                    <img src="https://i.ibb.co.com/PsVQvThz/IMG-6285-2-2.jpg"
-                         alt="Galeri 1"
-                         class="gallery-slide active cursor-pointer"
-                         onclick="openLightbox(0)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+1'">
-                    <img src="https://i.ibb.co.com/99NJCtW3/IMG-6462-2.jpg"
-                         alt="Galeri 2"
-                         class="gallery-slide cursor-pointer"
-                         onclick="openLightbox(1)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+2'">
-                    <img src="https://i.ibb.co.com/67mPtD3W/IMG-6625.jpg"
-                         alt="Galeri 3"
-                         class="gallery-slide cursor-pointer"
-                         onclick="openLightbox(2)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+3'">
-                    <img src="https://i.ibb.co.com/7xTCq5WV/IMG-6181.jpg"
-                         alt="Galeri 4"
-                         class="gallery-slide cursor-pointer"
-                         onclick="openLightbox(3)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+4'">
-                    <img src="https://i.ibb.co.com/0jbgzbth/IMG-6341.jpg"
-                         alt="Galeri 5"
-                         class="gallery-slide cursor-pointer"
-                         onclick="openLightbox(4)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+5'">
-                    <img src="https://i.ibb.co.com/p6k3rfMK/IMG-6379.jpg"
-                         alt="Galeri 6"
-                         class="gallery-slide cursor-pointer"
-                         onclick="openLightbox(5)"
-                         onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Foto+6'">
-
-                    <!-- Tombol Sebelumnya & Berikutnya -->
-                    <button type="button" onclick="changeGallerySlide(-1)" aria-label="Foto sebelumnya"
-                            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-plum-deep/65 border border-rosegold/40 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button type="button" onclick="changeGallerySlide(1)" aria-label="Foto berikutnya"
-                            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-plum-deep/65 border border-rosegold/40 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center backdrop-blur-sm transition-colors cursor-pointer">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-
-                    <!-- Indikator Titik Galeri -->
-                    <div id="gallery-dots" class="absolute bottom-4 inset-x-0 flex items-center justify-center gap-1.5 z-10"></div>
-                </div>
-                <p class="text-[10px] text-white/55 text-center mt-3 tracking-wider">Geser atau ketuk foto untuk memperbesar</p>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 6. AMPLOP DIGITAL (TANDA KASIH)            -->
-        <!-- ========================================== -->
-        <section id="amplop" class="py-10 reveal">
-            <div class="glass-card rounded-3xl p-6 text-center space-y-5">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-1">Tanda Kasih</p>
-                    <h3 class="font-script text-4xl text-white">Amplop Digital</h3>
-                </div>
-                <p class="text-xs text-white/80 font-light leading-relaxed">
-                    Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Anda ingin memberikan tanda kasih, dapat melalui rekening berikut:
-                </p>
-
-                <!-- Kartu ShopeePay -->
-                <div class="rounded-2xl bg-plum-deep/65 border border-rosegold/25 p-5 text-left space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-solid fa-wallet text-rosegold text-sm"></i>
-                            <span class="text-xs uppercase tracking-[0.2em] text-rosegold font-semibold">ShopeePay</span>
-                        </div>
-                        <button type="button"
-                                onclick="copyText('081567830688')"
-                                class="py-1.5 px-4 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors cursor-pointer">
-                            Salin
-                        </button>
-                    </div>
-                    <p class="font-serif text-2xl sm:text-3xl text-white tracking-wide">+62 815-6783-0688</p>
-                    <p class="text-xs text-white/75 font-light">a/n Ummi Dwi</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 7. RSVP & UCAPAN                           -->
-        <!-- ========================================== -->
-        <section id="rsvp" class="py-10 reveal">
-            <div class="glass-card rounded-3xl p-6 space-y-5">
-                <div class="text-center">
-                    <p class="text-[10px] uppercase tracking-[0.35em] text-rosegold mb-1">Konfirmasi Kehadiran</p>
-                    <h3 class="font-script text-4xl text-white">RSVP &amp; Ucapan</h3>
-                </div>
-                <form id="rsvp-form" onsubmit="submitWish(event)" class="space-y-3">
-                    <input id="w-name" type="text" required placeholder="Nama Anda" class="w-full rounded-xl bg-plum-deep/70 border border-rosegold/25 px-4 py-3 text-xs text-white placeholder-white/45 focus:outline-none focus:border-rosegold">
-                    <select id="w-status" class="w-full rounded-xl bg-plum-deep/70 border border-rosegold/25 px-4 py-3 text-xs text-white focus:outline-none focus:border-rosegold">
-                        <option value="Hadir">Akan Hadir</option>
-                        <option value="Tidak Hadir">Berhalangan Hadir</option>
-                        <option value="Ragu">Masih Ragu</option>
-                    </select>
-                    <textarea id="w-message" rows="3" required placeholder="Tulis ucapan &amp; doa restu..." class="w-full rounded-xl bg-plum-deep/70 border border-rosegold/25 px-4 py-3 text-xs text-white placeholder-white/45 focus:outline-none focus:border-rosegold"></textarea>
-                    <button type="submit" class="w-full py-3 rounded-full bg-rosegold hover:bg-rosegold-light text-plum-deep text-xs font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer">
-                        Kirim Ucapan
-                    </button>
-                </form>
-                <div id="wishes-list" class="space-y-3 max-h-64 overflow-y-auto pr-1 custom-scroll"></div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- 8. PENUTUP DENGAN FOTO FULL-PORTRAIT       -->
-        <!-- ========================================== -->
-        <footer class="pt-6 pb-20 reveal">
-            <div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-rosegold/30 shadow-2xl bg-plum-deep">
-                <!-- GANTI FOTO PENUTUP -->
-                <img src="https://i.ibb.co.com/99NJCtW3/IMG-6462-2.jpg"
-                     alt="Penutup Hilal &amp; Ummi"
-                     class="w-full h-full object-cover object-center"
-                     onerror="this.src='https://placehold.co/900x1200/1D1219/D8B4A0?text=Hilal+%26+Ummi'">
-                <!-- Gradasi Gelap Dark Plum Halus -->
-                <div class="absolute inset-0 bg-gradient-to-t from-plum-deep via-plum-deep/55 to-plum-deep/20"></div>
-
-                <!-- Teks Ucapan Terima Kasih -->
-                <div class="absolute inset-x-0 bottom-0 p-7 text-center">
-                    <p class="text-xs text-white/90 font-light leading-relaxed mb-5 drop-shadow">
-                        Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
-                    </p>
-                    <p class="text-xs text-rosegold-light mb-2">Wassalamu'alaikum Wr. Wb.</p>
-                    <h3 class="font-script text-5xl text-rosegold mb-2 drop-shadow">Hilal &amp; Ummi</h3>
-                    <div class="rosegold-line w-20 mx-auto my-3"></div>
-                    <p class="text-[11px] tracking-[0.35em] text-white/80 uppercase">17 Maret 2027</p>
-                </div>
-            </div>
-
-            <!-- Credit Pembuat Undangan -->
-            <div class="mt-8 pb-6 flex flex-col items-center justify-center gap-2 text-center">
-                <p class="text-[9px] uppercase tracking-[0.25em] text-white/40">Created by</p>
-                <img src="LOGO DRM PRNT.png"
-                     alt="DRM Digital Print"
-                     class="h-6 w-auto object-contain opacity-65 hover:opacity-100 transition-opacity duration-300"
-                     onerror="this.style.display='none'">
-            </div>
-        </footer>
-    </main>
-
+    <!-- TOMBOL MUSIK & AUTO-SCROLL MELAYANG        -->
     <!-- ========================================== -->
-    <!-- LIGHTBOX MODAL GALERI                      -->
-    <!-- ========================================== -->
-    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-plum-deep/95 backdrop-blur-md p-4">
-        <button type="button" onclick="closeLightbox()" aria-label="Tutup" class="absolute top-5 right-5 w-11 h-11 rounded-full border border-rosegold/50 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center transition-colors cursor-pointer">
-            <i class="fa-solid fa-xmark text-lg"></i>
-        </button>
-        <img id="lightbox-img" src="" alt="Preview Foto" class="max-w-full max-h-[85vh] rounded-2xl border border-rosegold/40 shadow-2xl object-contain" onclick="event.stopPropagation()">
-    </div>
+    <button type="button" id="autoscroll-btn" onclick="toggleAutoScroll()" aria-label="Auto-Scroll Lembut"
+            class="fixed bottom-32 right-5 z-40 w-11 h-11 rounded-full bg-plum-velvet/90 border border-rosegold/60 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center shadow-2xl backdrop-blur-md transition-all duration-300 cursor-pointer mb-1">
+        <i id="autoscroll-icon" class="fa-solid fa-angles-down text-xs"></i>
+    </button>
 
-    <!-- ========================================== -->
-    <!-- TOMBOL MUSIK MELAYANG                      -->
-    <!-- ========================================== -->
     <button type="button" id="music-btn" onclick="toggleMusic()" aria-label="Putar/Jeda Musik"
             class="fixed bottom-20 right-5 z-40 w-11 h-11 rounded-full bg-plum-velvet/90 border border-rosegold/60 text-rosegold hover:bg-rosegold hover:text-plum-deep flex items-center justify-center shadow-2xl backdrop-blur-md transition-all duration-300 cursor-pointer">
         <i id="music-icon" class="fa-solid fa-play text-sm ml-0.5"></i>
@@ -945,19 +688,8 @@
             };
 
             // 8. RSVP & Ucapan (localStorage dengan try/catch)
-            const STORAGE_KEY = 'hilal_ummi_editorial_wishes_v1';
-            const defaultWishes = [
-                {
-                    name: 'Keluarga Besar Mlonggo',
-                    status: 'Hadir',
-                    message: 'Selamat menempuh hidup baru Hilal & Ummi. Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.'
-                },
-                {
-                    name: 'Sahabat Bangsri',
-                    status: 'Hadir',
-                    message: 'Barakallahu lakuma wa baraka alaikuma. Semoga lancar sampai hari bahagia!'
-                }
-            ];
+            const STORAGE_KEY = 'hilal_ummi_editorial_wishes_v2';
+            const defaultWishes = [];
 
             function getWishes() {
                 try {
@@ -980,6 +712,10 @@
                 const list = document.getElementById('wishes-list');
                 if (!list) return;
                 const wishes = getWishes();
+                if (wishes.length === 0) {
+                    list.innerHTML = '<p class="text-xs text-white/50 text-center italic py-3">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</p>';
+                    return;
+                }
                 list.innerHTML = wishes.map(function (w) {
                     return (
                         '<div class="rounded-2xl p-4 bg-plum-deep/60 border border-rosegold/20 text-left">' +
@@ -1040,6 +776,50 @@
                     el.classList.add('visible');
                 });
             }
+
+            // 10. Auto-Scroll Lembut
+            let isAutoScrolling = false;
+            let autoScrollRaf = null;
+
+            function autoScrollStep() {
+                if (!isAutoScrolling) return;
+                window.scrollBy(0, 0.7);
+                if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+                    stopAutoScroll();
+                    return;
+                }
+                autoScrollRaf = requestAnimationFrame(autoScrollStep);
+            }
+
+            function stopAutoScroll() {
+                isAutoScrolling = false;
+                if (autoScrollRaf) {
+                    cancelAnimationFrame(autoScrollRaf);
+                    autoScrollRaf = null;
+                }
+                const icon = document.getElementById('autoscroll-icon');
+                if (icon) icon.className = 'fa-solid fa-angles-down text-xs';
+            }
+
+            window.toggleAutoScroll = function () {
+                const icon = document.getElementById('autoscroll-icon');
+                if (isAutoScrolling) {
+                    stopAutoScroll();
+                    showToast('Auto-scroll dihentikan');
+                } else {
+                    isAutoScrolling = true;
+                    if (icon) icon.className = 'fa-solid fa-pause text-xs';
+                    showToast('Auto-scroll aktif');
+                    autoScrollStep();
+                }
+            };
+
+            // Hentikan auto-scroll otomatis jika tamu menggeser layar secara manual
+            ['wheel', 'touchstart'].forEach(function (evt) {
+                window.addEventListener(evt, function () {
+                    if (isAutoScrolling) stopAutoScroll();
+                }, { passive: true });
+            });
         })();
     </script>
 </body>
