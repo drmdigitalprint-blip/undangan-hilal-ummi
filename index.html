@@ -2,7 +2,7 @@
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Hilal &amp; Ummi — 17 Maret 2027</title>
 
     <!-- Google Fonts: Cormorant Garamond, Italiana & Plus Jakarta Sans -->
@@ -43,6 +43,10 @@
     </script>
 
     <style>
+        html, body {
+            touch-action: pan-x pan-y;
+        }
+
         body {
             background-color: #1D1219;
             color: #F7EFEA;
@@ -1070,6 +1074,21 @@
                     scrollProgress.style.width = pct + '%';
                 }, { passive: true });
             }
+
+            // 11. Cegah Zoom (Pinch-to-zoom di Safari iOS & Ctrl+Scroll/Key di Desktop)
+            document.addEventListener('gesturestart', function (e) {
+                e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('wheel', function (e) {
+                if (e.ctrlKey) e.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener('keydown', function (e) {
+                if ((e.ctrlKey || e.metaKey) && (e.key === '+' || e.key === '-' || e.key === '=' || e.key === '0')) {
+                    e.preventDefault();
+                }
+            });
         })();
     </script>
 </body>
